@@ -7,6 +7,7 @@ const CFG = {
   key: 'sb_publishable_mMx1BUj4FQUCbjyzNbCgWg_meWU0vHG',    // Supabase > Project Settings > API > publishable (anon) key
   emailDomain: '@yourcompany.app',         // usernames are stored as username@yourcompany.app  (any made-up domain; do NOT change after users exist)
   theme: { accent: '#6d5dd3' },   // main colour of the whole look (buttons, menu, highlights). Example: '#0b6e8a' teal, '#e8731a' orange
+  login: { name: 'Laptopone' },   // login page: company name (footer + logo fallback). Optional: logo:'data:image/..', credit:'Designed by ..'
   modules: {                                                  // true = show, false = hide this module everywhere (menu, pages, user permissions)
     invoice:true,    // New invoice (+ Invoice editor)
     invoices:true,   // Invoices list / reprint
@@ -21,11 +22,14 @@ const CFG = {
     jobs:true,       // Job notes (+ Job note editor)
     quotes:true,     // Quotations (+ Quotation editor)
     setoff:true,     // Supplier set-off + Purchases
+    po:true,         // Purchase orders (+ Purchase order editor)
+    adv:true,        // Advance receipts (+ editor)
+    pf:true,         // Proforma invoices (+ editor)
     staff:true       // Staff management & salary (+ Salary slip editor)
   },
   quote: {                                 // OPTIONAL - default texts of the quotation (everything can also be edited in the Quotation editor)
     // whyHead: 'WHY CHOOSE OUR LAPTOPONE PVT LTD',
-    phone: '+94 77 005 9929',    // phone number used in the email text ({phone}); empty = use the number from the invoice editor
+    phone: '+94 720 588 588',    // phone number used in the email text ({phone}); empty = use the number from the invoice editor
     email: 'info@laptopone.lk',    // email used in the email text ({email}); empty = use the invoice editor email
     chequeName: 'Laptopone (Pvt) Ltd',
     about: "Laptopone.lk stands proudly as one of the leading laptop resellers in Sri Lanka, offering a carefully curated and unique collection of Brand New laptops to suit every need and budget. Whether you are a student, business professional, creative designer, or gamer, we provide high-performance devices from globally recognized brands, ensuring reliability, durability, and value for money.\nAt Laptopone.lk, customer satisfaction is at the heart of everything we do. We are committed to delivering top-notch service to our valued customers, guiding you to find the perfect laptop that matches your requirements.\nWhat sets us apart is our Dedicated service center, located right next to our showroom. Our experienced technicians are always ready to provide professional repairs, upgrades, and maintenance services, ensuring your device performs at its best long after your purchase.\nWith a strong reputation built on trust, quality, and exceptional after-sales support, Laptopone.lk continues to be a preferred choice for customers across Sri Lanka seeking dependable laptops and expert service under one roof.\nOur commitment is simple: Quality • Trust • Customer Satisfaction",
