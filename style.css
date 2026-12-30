@@ -20,6 +20,18 @@
   --acc-bg: color-mix(in srgb, var(--acc) 10%, #fff);     /* very light tint */
   --acc-mid: color-mix(in srgb, var(--acc) 65%, #fff);    /* lighter shade (gradients) */
 
+  /* form fields + labels (Editors > Form look editor can change these) */
+  --fld-border: #aab1c5;   /* box border colour */
+  --fld-bw: 1px;           /* box border thickness */
+  --fld-bg: #fff;          /* box background */
+  --fld-text: #111827;     /* typed text colour */
+  --fld-fs: 14px;          /* typed text size */
+  --fld-pad: 9px;          /* box height (top/bottom padding) */
+  --fld-radius: 10px;      /* rounded corners */
+  --lbl: #3d4559;          /* label colour (small text above the boxes) */
+  --lbl-fs: 13px;          /* label size */
+  --lbl-fw: 600;           /* label weight (400 normal, 600 semi-bold, 700 bold) */
+
   /* left menu (sidebar) */
   --nav: #fff;             /* sidebar background */
   --navt: #4a5167;         /* sidebar text */
@@ -70,11 +82,12 @@ input,
 select,
 textarea {
   font: inherit;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
+  font-size: var(--fld-fs);
+  padding: var(--fld-pad) 12px;
+  border: var(--fld-bw) solid var(--fld-border);
+  border-radius: var(--fld-radius);
+  background: var(--fld-bg);
+  color: var(--fld-text);
   width: 100%;
   transition: border-color .15s, box-shadow .15s;
 }
@@ -88,8 +101,9 @@ button:focus-visible {
 }
 label {
   display: block;
-  font-size: 12.5px;
-  color: var(--mut);
+  font-size: var(--lbl-fs);
+  font-weight: var(--lbl-fw);
+  color: var(--lbl);
   margin-bottom: 3px;
 }
 
@@ -132,31 +146,167 @@ label {
    LOGIN PAGE
    ============================================================ */
 #login {
+  --hero1: #04475a;
+  --hero2: #13b5ad;
+  --lbtn: #2b3240;
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: 16px;
-  background: radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--acc) 22%, #fff), transparent), radial-gradient(900px 500px at 110% 110%, color-mix(in srgb, var(--acc) 16%, #fff), transparent), var(--bg);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: #fff;
+}
+/* left side: coloured panel with logo and the globe */
+.lhero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(900px 600px at 30% 80%, var(--hero2), transparent 65%), linear-gradient(160deg, var(--hero1), #0a6d76 55%, var(--hero2));
+}
+.lhero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px);
+  pointer-events: none;
+}
+.lh-logo {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  z-index: 2;
+  background: #fff;
+  border-radius: 10px;
+  padding: 8px 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  max-width: 70%;
+}
+.lh-logo img {
+  display: block;
+  height: 48px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.lh-logo b {
+  font-size: 26px;
+  letter-spacing: .02em;
+  color: #0a3d4a;
+}
+#lhGlobe {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(78%, 62vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+/* right side: sign-in card */
+.lright {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  position: relative;
 }
 .lbox {
   background: var(--card);
-  width: 380px;
+  width: 450px;
   max-width: 100%;
   padding: 36px 32px;
-  border-radius: 20px;
-  border: 1px solid var(--line);
-  box-shadow: 0 20px 50px rgba(30,34,70,.12);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(30,34,70,.10);
 }
 .lbox h1 {
-  font-size: 20px;
-  margin-bottom: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 22px;
+  color: #111827;
 }
 .lbox p {
   color: var(--mut);
   margin: 0 0 18px;
 }
 .lbox .f {
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+}
+.lbox .f label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+.lbox .f input {
+  padding: 13px 14px;
+  font-size: 14.5px;
+  border-radius: 8px;
+}
+.lbox .req {
+  color: #e11d48;
+  font-style: normal;
+}
+.lbox .btn {
+  background: var(--lbtn);
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lbox #tabs {
+  display: none !important;
+}
+.lbox #v_fp h3,
+.lbox #v_rp h3 {
+  display: none;
+}
+.lbox .lalt,
+.lbox .lalt2 {
+  text-align: center;
+  margin: 16px 0 0;
+}
+.lbox .lalt2 {
+  margin-top: 8px;
+  font-size: 13.5px;
+}
+.lbox .link {
+  color: #1463e6;
+  cursor: pointer;
+  font-weight: 500;
+}
+.lfoot {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6b7280;
+  padding: 0 16px;
+}
+@media (max-width: 900px) {
+  #login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .lhero {
+    height: 120px;
+  }
+  .lh-logo {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .lh-logo img {
+    height: 40px;
+  }
+  #lhGlobe {
+    display: none;
+  }
+  .lright {
+    padding: 20px 16px 70px;
+  }
+  .lbox {
+    box-shadow: none;
+    padding: 24px 8px;
+    width: 100%;
+  }
 }
 
 /* ============================================================
@@ -1355,3 +1505,176 @@ label.jchk:has(input:checked) {
     display: none;
   }
 }
+
+/* ============================================================
+   GLASS THEME  (dark blue glassmorphism - applies to the whole system)
+   Turn off:  config.js > theme:{ glass:false }
+   Change colours: edit the variables in the first block below.
+   ============================================================ */
+body.glass {
+  --ink: #e8f0fa;
+  --mut: #8fa6c0;
+  --line: rgba(160, 200, 255, .16);
+  --bg: #050b14;
+  --card: rgba(18, 38, 64, .55);
+  --acc: #1fa3ff;
+  --acc-bg: rgba(31, 163, 255, .14);
+  --nav: rgba(10, 24, 42, .62);
+  --navt: #b9cbe0;
+  --nav-hover: rgba(31, 163, 255, .14);
+  --nav-line: rgba(160, 200, 255, .12);
+  --fld-border: rgba(160, 200, 255, .26);
+  --fld-bg: rgba(6, 16, 30, .55);
+  --fld-text: #eaf3ff;
+  --lbl: #b9cbe0;
+  --ok: #34d399;
+  --bad: #ff6b81;
+  --warn: #f5b04c;
+  --blue: #5aa9ff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --glass-edge: rgba(180, 215, 255, .22);
+  color-scheme: dark;
+  background:
+    radial-gradient(1100px 600px at 85% -10%, rgba(24, 120, 210, .38), transparent 60%),
+    radial-gradient(900px 600px at -10% 100%, rgba(10, 80, 160, .35), transparent 60%),
+    linear-gradient(160deg, #050b14, #0a1830 55%, #06101f);
+  background-attachment: fixed;
+}
+.glass ::placeholder { color: #6f89a6; }
+.glass ::selection { background: rgba(31, 163, 255, .4); }
+.glass input, .glass select, .glass textarea { backdrop-filter: blur(6px); }
+.glass select option { background: #0c1c33; color: #eaf3ff; }
+.glass input:focus, .glass select:focus, .glass textarea:focus { background: rgba(8, 22, 40, .8); box-shadow: 0 0 0 3px rgba(31, 163, 255, .25); }
+.glass input[type=checkbox], .glass input[type=radio] { accent-color: #1fa3ff; }
+
+/* buttons */
+.glass .btn { background: linear-gradient(180deg, #38b6ff, #1486e6); box-shadow: 0 6px 18px rgba(31, 163, 255, .35), inset 0 1px 0 rgba(255,255,255,.35); color: #04203a; }
+.glass .btn:hover { background: linear-gradient(180deg, #5cc4ff, #2a98f5); }
+.glass .btn.sec { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--glass-edge); box-shadow: none; }
+.glass .btn.sec:hover { background: rgba(31, 163, 255, .18); color: #fff; }
+.glass .btn.bad { background: linear-gradient(180deg, #ff7d90, #e8435d); color: #fff; box-shadow: 0 6px 16px rgba(232, 67, 93, .3); }
+
+/* sidebar + top bar */
+.glass #side { background: var(--nav); backdrop-filter: blur(18px) saturate(140%); border-right: 1px solid var(--glass-edge); box-shadow: 6px 0 30px rgba(0,0,0,.35); }
+.glass #side .brand b { color: #fff; }
+.glass #side .brand small, .glass .navlbl { color: #6f89a6; }
+.glass #navsearch { background-color: rgba(6, 16, 30, .55); color: var(--ink); border-color: var(--glass-edge); }
+.glass #side a:hover { color: #fff; }
+.glass #side a.on { background: linear-gradient(135deg, rgba(31,163,255,.9), rgba(60,120,255,.75)); color: #fff; box-shadow: 0 8px 20px rgba(31,163,255,.35), inset 0 1px 0 rgba(255,255,255,.3); }
+.glass #topbar { background: rgba(8, 20, 38, .6); backdrop-filter: blur(16px) saturate(140%); border-bottom: 1px solid var(--glass-edge); }
+.glass #tbMenu, .glass #tbUser { background: rgba(255,255,255,.07); border-color: var(--glass-edge); color: var(--ink); }
+.glass #tbUser b { color: #fff; }
+.glass #tbMenuBox { background: rgba(10, 24, 42, .95); backdrop-filter: blur(14px); border: 1px solid var(--glass-edge); box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.glass #tbMenuBox a { color: var(--ink); }
+.glass #tbMenuBox a:hover { background: var(--acc-bg); }
+.glass .tbq { background: rgba(255,255,255,.07); border-color: var(--glass-edge); color: var(--ink); }
+
+/* cards, tables, boxes */
+.glass .card, .glass .qa, .glass .so-kpi, .glass .so-panel, .glass .stat {
+  background: linear-gradient(145deg, rgba(34, 66, 104, .5), rgba(14, 30, 52, .55));
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.glass .qa:hover, .glass .card:hover { border-color: rgba(90, 180, 255, .5); }
+.glass .qa.first { background: linear-gradient(135deg, rgba(31,163,255,.35), rgba(20,40,70,.6)); border-color: rgba(90,180,255,.5); }
+.glass .tw { background: rgba(12, 28, 50, .5); border-color: var(--glass-edge); backdrop-filter: blur(12px); }
+.glass table { background: transparent; }
+.glass th { background: rgba(31, 163, 255, .12); color: #9cc4ee; }
+.glass th, .glass td { border-bottom-color: rgba(160, 200, 255, .1); }
+.glass tr:hover td { background: rgba(31, 163, 255, .07); }
+.glass .line, .glass .ptitle, .glass .cbhead { background: rgba(255,255,255,.05); color: var(--ink); border-color: var(--line); }
+.glass .so-row:hover { background: rgba(31,163,255,.1); }
+.glass .paycr { background: rgba(245, 176, 76, .12); }
+.glass .stat.k1 .ic { background: rgba(52, 211, 153, .18); color: #34d399; }
+.glass .stat.k2 .ic { background: rgba(255, 107, 129, .18); color: #ff6b81; }
+.glass .stat.k3 .ic { background: rgba(245, 176, 76, .18); color: #f5b04c; }
+.glass .stat .sv b, .glass h1, .glass h2, .glass h3 { color: #fff; }
+
+/* modal, dropdowns, toast */
+.glass .modal { background: linear-gradient(150deg, rgba(26, 52, 88, .92), rgba(10, 24, 44, .96)); border: 1px solid var(--glass-edge); backdrop-filter: blur(20px); box-shadow: 0 30px 80px rgba(0,0,0,.6); color: var(--ink); }
+.glass #modalBg { background: rgba(2, 8, 16, .65); backdrop-filter: blur(4px); }
+.glass .cb, .glass [class*="cbl"] { color: var(--ink); }
+.glass #toast { background: rgba(10, 24, 42, .95); border: 1px solid var(--glass-edge); }
+.glass a.link, .glass .link { color: #5cc4ff; }
+.glass .tag { background-color: rgba(255,255,255,.1); }
+.glass hr { border-color: var(--line); }
+
+/* scrollbars */
+.glass ::-webkit-scrollbar { width: 10px; height: 10px; }
+.glass ::-webkit-scrollbar-thumb { background: rgba(120, 170, 230, .3); border-radius: 10px; }
+.glass ::-webkit-scrollbar-track { background: transparent; }
+
+/* ------- LOGIN: glass card on dark streaked background ------- */
+.glass #login {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+  background: transparent;
+  overflow: hidden;
+}
+.glass .lhero {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(31,163,255,.55) 34%, transparent 36%),
+    linear-gradient(115deg, transparent 42%, rgba(120,200,255,.35) 43%, transparent 44.5%),
+    linear-gradient(115deg, transparent 60%, rgba(31,163,255,.4) 63%, transparent 66%),
+    linear-gradient(125deg, #04070d 20%, #0b2447 55%, #06101f 80%);
+  background-size: 100% 100%;
+  animation: lcsweep 14s ease-in-out infinite alternate;
+}
+@keyframes lcsweep { from { background-position: 0 0, 0 0, 0 0, 0 0; filter: hue-rotate(0); } to { background-position: 60px 0, -40px 0, 90px 0, 0 0; filter: hue-rotate(8deg); } }
+.glass .lhero::after { background: radial-gradient(700px 500px at 50% 45%, rgba(31,163,255,.18), transparent 70%); }
+.glass #lhGlobe { display: none; }
+.glass .lh-logo { top: 28px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.94); }
+.glass .lright { position: relative; z-index: 2; min-height: 100vh; padding: 90px 16px 70px; }
+.glass .lbox {
+  position: relative;
+  width: 440px;
+  padding: 40px 36px 34px;
+  color: var(--ink);
+  background: linear-gradient(150deg, rgba(40, 80, 130, .38), rgba(8, 22, 42, .62));
+  backdrop-filter: blur(22px) saturate(150%);
+  border: 0;
+  border-radius: 28px 28px 28px 28px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.glass .lbox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(150deg, rgba(190, 225, 255, .75), rgba(120, 180, 255, .12) 45%, rgba(190, 225, 255, .5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.glass .lbox h1 { font-size: 30px; font-weight: 700; color: #fff; margin: 0 0 6px; letter-spacing: -.01em; }
+.glass .lbox h1::first-letter { color: #fff; }
+.glass .lbox .lsub { color: #a9c0da; font-size: 13.5px; margin: 0 0 26px; }
+.glass .lbox p { color: #a9c0da; }
+.glass .lbox .f label { color: #d3e2f4; font-weight: 600; font-size: 13px; }
+.glass .lbox .f input { padding: 13px 14px; background: rgba(5, 14, 28, .55); border: 1px solid rgba(160, 200, 255, .22); color: #eaf3ff; border-radius: 10px; }
+.glass .lbox .ic { position: relative; }
+.glass .lbox .ic svg { position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); stroke: #7f9bb8; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.glass .lbox .ic input { padding-left: 40px; }
+.glass .lbox .eye { color: #9db6d0; }
+.glass .lrow { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 18px; font-size: 13px; }
+.glass .lrow .rem { display: flex; align-items: center; gap: 8px; margin: 0; color: #b9cbe0; font-weight: 500; cursor: pointer; }
+.glass .lrow .rem input { width: 16px; height: 16px; padding: 0; margin: 0; }
+.glass .lbox .lgo { padding: 14px 16px; font-size: 15px; font-weight: 700; border-radius: 10px; letter-spacing: .01em; }
+.glass .lbox .lalt2 { text-align: center; margin: 22px 0 0; font-size: 13.5px; color: #a9c0da; }
+.glass .lbox .link { color: #5cc4ff; font-weight: 600; }
+.glass .lfoot { color: #7f9bb8; z-index: 3; }
+@media (max-width: 900px) {
+  .glass #login { grid-template-columns: none; }
+  .glass .lhero { height: auto; }
+  .glass .lh-logo { transform: translateX(-50%); }
+  .glass .lh-logo img { height: 38px; }
+  .glass .lright { padding: 90px 14px 70px; }
+  .glass .lbox { width: 100%; padding: 32px 22px 28px; }
+}
+.glass [style*="background:#fff;"], .glass [style*="background:#fff\""], .glass [style*="background:#eef3f7"] { background: rgba(255,255,255,.07) !important; color: var(--ink); }
